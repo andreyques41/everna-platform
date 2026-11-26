@@ -1,20 +1,23 @@
 # Everna Platform
 
-**The business system of [Everna](https://everna.lat/en), a solar-installation company in Costa Rica: quoting, engineering design, drone-based site measurement and client portal, built end to end by one engineer.**
+**The business system of [Everna](https://everna.lat/en), a solar and electrical engineering company in Costa Rica: engineering design, AutoCAD-ready plans, drone-to-3D and render, client portal and an AI operations layer, built end to end by one engineer.**
+
+*Eternal energy.*
 
 > A **case study**: the source code is private. This page covers what the system does, how it is built and how it is verified.
 > Everna has three co-founding engineers; I designed and built the software.
 
 ---
 
-## What it is
+## What it solves
 
-Everna designs and installs photovoltaic systems for mid-size commercial and industrial customers. Sizing, tariff analysis, electrical design, drawings and pricing usually live in spreadsheets and CAD files; this platform puts them behind one system:
+Everna designs and installs photovoltaic and electrical systems for commercial, industrial and residential customers, and also offers PV and electrical design as a service. Sizing, tariff analysis, electrical design, drawings, pricing and client follow-up usually live in spreadsheets, CAD files and chat threads; this platform puts the whole operation behind one system:
 
-- a **quoting and design engine** that turns demand and roof geometry into a sized system, a price, a client PDF, DXF drawings and a calculation memo;
+- a **design engine** that turns demand and roof geometry into a sized system, a price, a client PDF, **AutoCAD-compatible DXF/PDF plan sets** and a calculation memo;
+- a **drone and photogrammetry pipeline** that measures the site from photos and produces a **3D model and a professional render** of the project;
 - a **public website**, an **internal management panel** and a **client portal** for monitoring;
-- a **drone and photogrammetry pipeline** that measures roofs from photos;
-- an **agent layer** (custom agents, reusable skills, a Slack-connected agent) used to operate and extend the system.
+- **operations automation**: marketing, sales, client messaging, supply and monitoring;
+- an **AI operations layer**: agents for each area that operate and extend the system, with shared memory across platforms.
 
 ## Numbers (counted from the repository)
 
@@ -69,13 +72,13 @@ flowchart LR
 
 The core of the system is a **deterministic, staged calculation engine**: demand → sizing → conductors → conduit → losses → battery → tariff and billing → pricing → surplus. Every result is traceable and reproducible, so the numbers are auditable.
 
-- Sizing follows **NEC 2020** and local tariff structures; yield uses **PVGIS** data.
-- Outputs: client PDF, DXF drawing sheets, calculation memo and partner report.
+- Sizing follows **NEC and NFPA** and local tariff structures; yield uses **PVGIS** data.
+- Outputs: client PDF, AutoCAD-compatible DXF/PDF plan sets, calculation memo and partner report.
 - Verified by **golden cases** (frozen catalog and solar data), **Python/JavaScript parity tests** for the quick calculator and **monotonicity tests** (more load never produces a smaller system).
 
-## Drone and photogrammetry
+## Drone, 3D and render
 
-Mission planning for a consumer drone, photo processing with WebODM, georeferencing, roof and neighbour extraction with OpenCV and shapely, mesh simplification with Blender, and publication of orthophoto, height map and 3D model into the design workflow.
+Mission planning for a consumer drone, photo processing with WebODM, georeferencing, roof and neighbour extraction with OpenCV and shapely, mesh simplification and professional rendering with Blender, and publication of orthophoto, height map, 3D model and render into the design workflow.
 
 ## Engineering practices
 
@@ -87,14 +90,15 @@ Mission planning for a consumer drone, photo processing with WebODM, georeferenc
 
 ## AI-native engineering capabilities
 
-Built with an agent-first workflow. The capabilities behind it:
+The AI layer operates the business as well as the code. The capabilities behind it:
 
-- **Agent orchestration:** specialist agents (quoting, finance, orchestration) in parallel isolated worktrees, one pull request per change, written plans that carry status between sessions.
-- **Context engineering:** versioned repository rules, a sourced domain knowledge base and a single source of truth for catalogs, so agents act on facts.
+- **Agents for each area:** quoting, electrical design, finance, marketing, sales and client contact, each with its own rules and tools; an orchestrator runs them in parallel isolated worktrees, one pull request per change, with written plans that carry status between sessions.
+- **Shared memory and connectors:** context shared across the repository, the database and Drive through connectors (MCP), so every agent works from the same facts.
+- **Context engineering:** versioned repository rules, a sourced domain knowledge base and a single source of truth for catalogs.
 - **Skills and tool design:** packaged procedures for drone route planning, photogrammetry, quote reporting and data integration.
 - **Guardrails:** permission rules, protected branches, secret scanning, least-privilege tokens and audit logs; a Slack-connected agent with identity-based access (full environment for the engineer, read-only for everyone else).
 - **Verification of generated work:** golden cases, parity and monotonicity tests, end-to-end and visual regression; tests make the final call.
-- **Architecture judgment:** knowing where deterministic, auditable logic is the right tool and where agents add leverage.
+- **Architecture judgment:** no LLM in the calculation path. Deterministic, auditable logic where the numbers matter; agents where they add leverage.
 
 ---
 
