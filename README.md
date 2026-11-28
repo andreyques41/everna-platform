@@ -25,7 +25,6 @@ Everna designs and installs photovoltaic and electrical systems for commercial, 
 
 | | |
 |---|---|
-| Code | ~175k lines of Python, TypeScript and SQL |
 | Automated tests | 5,000+ test functions (engine, API, drone tooling) plus Playwright end-to-end |
 | API | 24 routers, ~174 route handlers |
 | Database | 36 tables, 101 migrations, row-level security with three roles |
