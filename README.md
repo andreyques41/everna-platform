@@ -19,6 +19,8 @@ Everna designs and installs photovoltaic and electrical systems for commercial, 
 - **operations automation**: marketing, sales, client messaging, supply and monitoring;
 - an **AI operations layer**: agents for each area that operate and extend the system, with shared memory across platforms.
 
+<p align="center"><img src="docs/everna-editor-equipos.webp" alt="Admin panel with the 3D equipment editor: the viewer zoomed in on inverters, batteries, disconnects and cable runs, with the selected equipment's position and requirements on the side." width="760"><br><sub>Admin panel · 3D equipment editor</sub></p>
+
 ## Numbers (counted from the repository)
 
 | | |
